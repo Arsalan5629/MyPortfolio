@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "exampleContent": false,
+  "profile": {
+    "name": "Arsalan Abro",
+    "discipline": "Computer Science Student | Aspiring AI Engineer | Software Developer",
+    "positioning": "Computer Science student focused on practical AI applications, prompt engineering, Python development, and software engineering.",
+    "location": "Pakistan",
+    "links": [
+      {
+        "label": "GitHub Profile",
+        "url": "https://github.com/Arsalan5629",
+        "type": "repository"
+      },
+      {
+        "label": "LinkedIn Profile",
+        "url": "https://www.linkedin.com/in/arsalan-ali-08b74b282/",
+        "type": "contact"
+      }
+    ]
+  },
+  "projects": [],
+  "education": [],
+  "skills": [],
+  "awards": [],
+  "certifications": [],
+  "experience": []
+}

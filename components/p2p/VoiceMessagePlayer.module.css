@@ -1,0 +1,107 @@
+.playerContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: min(180px, 100%);
+  max-width: 280px;
+  width: 100%;
+  padding: 4px 2px;
+  user-select: none;
+}
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: var(--fill-strong);
+  color: var(--ink-bright);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  box-shadow: var(--lift-subtle);
+}
+
+.playButton:hover {
+  transform: scale(1.06);
+  background: var(--ink-bright);
+  color: var(--surface-raised);
+  border-color: var(--line-strong);
+}
+
+.playButton:active {
+  transform: scale(0.96);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+.scrubberArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 24px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.bar {
+  flex: 1;
+  min-width: 2px;
+  max-width: 4px;
+  border-radius: 2px;
+  transition: background-color 0.1s ease;
+}
+
+.barFilled {
+  background-color: var(--signal);
+}
+
+.barUnfilled {
+  background-color: var(--rule-strong);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1;
+}
+
+.timeText {
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.5px;
+}
+
+.speedBtn {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-quiet);
+  background: var(--fill-faint);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1px 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.speedBtn:hover {
+  color: var(--ink-bright);
+  background: var(--fill-strong);
+  border-color: var(--rule-strong);
+}

@@ -1,0 +1,29 @@
+.tickWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+  margin-left: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s ease, filter 0.2s ease;
+}
+
+.svg {
+  display: block;
+}
+
+.tickSent {
+  color: var(--ink-faint);
+  opacity: 0.65;
+}
+
+.tickDelivered {
+  color: var(--ink-quiet);
+  opacity: 0.9;
+}
+
+.tickRead {
+  color: var(--signal);
+  filter: drop-shadow(0 0 2px var(--glow));
+}

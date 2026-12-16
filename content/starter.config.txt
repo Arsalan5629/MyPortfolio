@@ -1,0 +1,26 @@
+export const portfolioConfig = {
+  site: {
+    url: 'https://arsalan5629.github.io/portfolio-os',
+    title: 'Arsalan Abro — AI Engineer & Software Developer',
+    description: 'Computer Science student focused on practical AI applications, LLM workflows, and software development.',
+    locale: 'en',
+  },
+  dataSource: { type: 'local' }, // or { type: 'remote', url: 'https://raw.githubusercontent.com/Arsalan5629/portfolio-os/main/portfolio-os/content/portfolio.json' }
+  theme: {
+    primary: 'oklch(0.12 0.08 278)',
+    secondary: 'oklch(0.78 0.16 250)',
+    // 'system' | 'dark' | 'light' | 'contrast' | 'sepia'
+    defaultAppearance: 'dark',
+  },
+  features: {
+    editMode: true,
+    search: true,
+    graph: true,
+    analytics: true,
+    exampleNotice: false,
+  },
+  navigation: {
+    primary: ['experience', 'products', 'projects', 'startup', 'research', 'skills', 'awards'],
+    secondary: ['publications', 'education', 'leadership', 'certifications', 'volunteering', 'languages'],
+  },
+};

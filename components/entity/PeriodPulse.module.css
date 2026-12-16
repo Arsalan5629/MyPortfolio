@@ -1,0 +1,82 @@
+.run {
+  --amp-y: 2px;
+  --amp-scale: 1.05;
+  --amp-rotate: -0.5deg;
+  --amp-glow: 5px;
+  --amp-blur: 0.35px;
+  --amp-bright: 1.5;
+  --pulse-dur: 340ms;
+  --pulse-step: 30ms;
+}
+.run[data-state='repeat'] {
+  --amp-y: 0.9px;
+  --amp-scale: 1.02;
+  --amp-rotate: -0.2deg;
+  --amp-glow: 2px;
+  --amp-blur: 0.2px;
+  --amp-bright: 1.25;
+}
+
+.glyph {
+  display: inline-block;
+  white-space: pre;
+
+  animation-duration: var(--pulse-dur);
+  animation-delay: calc(var(--i) * var(--pulse-step));
+  animation-fill-mode: none;
+  animation-iteration-count: 1;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes charPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+    color: var(--ink-faint);
+    text-shadow: 0 0 0 transparent;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  22% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(var(--amp-blur)) brightness(1.1);
+    color: var(--ink-faint);
+    text-shadow: 0 0 0 transparent;
+  }
+  40% {
+    transform: translate3d(0, calc(var(--amp-y) * -1), 0) scale(var(--amp-scale)) rotate(var(--amp-rotate));
+    filter: blur(0px) brightness(var(--amp-bright));
+    color: var(--ink-bright);
+    text-shadow: 0 0 var(--amp-glow) var(--glow);
+    animation-timing-function: var(--ease-out);
+  }
+  62% {
+    transform: translate3d(0, calc(var(--amp-y) * 0.35), 0) scale(0.994) rotate(0.15deg);
+    filter: blur(0px) brightness(1.05);
+    color: var(--ink-quiet);
+    text-shadow: 0 0 calc(var(--amp-glow) * 0.4) var(--glow);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0px) brightness(1);
+    color: var(--ink-faint);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+.run[data-state='view'] .glyph,
+.run[data-state='repeat'] .glyph {
+  animation-name: charPulse;
+}
+.run:hover .glyph,
+.run:focus-within .glyph {
+  animation-name: charPulse;
+}
+:global(.row):hover .glyph,
+:global(.row):focus-within .glyph {
+  animation-name: charPulse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .run,
+  .run .glyph {
+    animation-name: none !important;
+  }
+}

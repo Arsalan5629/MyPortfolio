@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Arsalan Abro — A monogram">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7" />
+      <stop offset="1" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b4fe" />
+      <stop offset="1" stop-color="#60a5fa" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#08080d" />
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="url(#accent)" stroke-width="16" />
+  <path d="M143 374 244 136h34l101 238h-44l-25-63h-99l-25 63zm83-100h68l-34-85z" fill="url(#letter)" />
+</svg>

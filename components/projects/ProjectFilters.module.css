@@ -1,0 +1,31 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tight);
+  margin-bottom: var(--space-snug);
+}
+
+.filter {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--ink-quiet);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+  transition: background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+
+.filter:hover,
+.filter[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: var(--signal-wash);
+  color: var(--ink-bright);
+}
+
+.count {
+  margin-bottom: var(--space-snug);
+  color: var(--ink-faint);
+  font-size: var(--text-meta);
+}

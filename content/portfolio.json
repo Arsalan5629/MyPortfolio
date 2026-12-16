@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.0",
+  "exampleContent": false,
+  "profile": {
+    "name": "Arsalan Abro",
+    "discipline": "Computer Science Student | AI & Software Developer",
+    "positioning": "Computer Science student focused on building practical AI, computer-vision, and backend applications.",
+    "about": "I am a BS Computer Science student at Mohammad Ali Jinnah University in Karachi. I design and develop software projects spanning computer vision, generative AI, prompt engineering, and backend engineering. My portfolio highlights independent project work, verified experience, and continued growth in software development.",
+    "avatar": "/avatar.jpeg",
+    "email": "arsalanabro1989@gmail.com",
+    "briefing": {
+      "focus": "Applied AI and software engineering, alongside my BS in Computer Science.",
+      "domains": [
+        "Artificial Intelligence",
+        "Computer Vision",
+        "Generative AI",
+        "Large Language Models",
+        "Prompt Engineering",
+        "Backend Development",
+        "Software Development"
+      ],
+      "philosophy": "Turn ideas into useful software through focused experimentation, clear documentation, and iterative development.",
+      "specialisation": "Computer vision, generative AI with LangChain and Mistral, REST APIs with FastAPI, and PostgreSQL-backed applications.",
+      "leadership": "I value clear communication, disciplined problem-solving, and ownership of my work.",
+      "industries": []
+    },
+    "links": [
+      {
+        "label": "Email Arsalan",
+        "url": "mailto:arsalanabro1989@gmail.com",
+        "type": "contact"
+      },
+      {
+        "label": "GitHub Profile",
+        "url": "https://github.com/Arsalan5629",
+        "type": "repository"
+      },
+      {
+        "label": "LinkedIn Profile",
+        "url": "https://www.linkedin.com/in/arsalan-ali-08b74b282/",
+        "type": "contact"
+      }
+    ]
+  },
+  "products": [],
+  "projects": [
+    {
+      "id": "proj-visiondetect-ai",
+      "slug": "visiondetect-ai",
+      "name": "VisionDetect AI",
+      "category": "Computer Vision",
+      "summary": "I built a web app for image and video detection with configurable YOLO11 inference.",
+      "description": "Independent project. I implemented a browser-based object-detection workflow that sends image or video uploads to a FastAPI backend, runs selectable YOLO11 models, and returns annotated predictions and detection statistics. I also added adjustable confidence and IoU thresholds and Docker support.",
+      "featured": true,
+      "order": 2,
+      "technologies": ["Python", "YOLO11", "FastAPI", "Ultralytics", "OpenCV", "HTML", "CSS", "JavaScript", "Docker"],
+      "features": [
+        {"name": "Image and video detection", "detail": "Processes uploaded images and videos and returns annotated results."},
+        {"name": "Configurable inference", "detail": "Supports adjustable confidence and IoU thresholds."},
+        {"name": "YOLO11 model selection", "detail": "Provides multiple YOLO11 model variants for different speed and accuracy needs."},
+        {"name": "API documentation", "detail": "Exposes interactive Swagger and ReDoc documentation."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/VisionDetect-AI", "type": "repository"},
+        {"label": "Watch demo video", "url": "https://github.com/Arsalan5629/VisionDetect-AI/blob/main/Demo.mp4", "type": "video"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/VisionDetect-AI"}
+    },
+    {
+      "id": "proj-genai-chatbot",
+      "slug": "genai-chatbot",
+      "name": "GenAI ChatBot",
+      "category": "Generative AI",
+      "summary": "I built a Streamlit chatbot with Mistral, LangChain, and persistent PostgreSQL chat history.",
+      "description": "Independent project. I built a Streamlit conversational app, connected Mistral through LangChain, and implemented PostgreSQL-backed chat and message history. The interface supports multiple conversations, switching between chats, and deleting conversations.",
+      "featured": true,
+      "order": 3,
+      "technologies": ["Python", "Streamlit", "LangChain", "Mistral AI", "PostgreSQL"],
+      "media": [
+        {
+          "type": "image",
+          "url": "/media/genai-chatbot.png",
+          "title": "GenAI ChatBot interface",
+          "alt": "Dark-themed Arsalan AI chatbot interface built with Streamlit",
+          "ratio": 1.66
+        }
+      ],
+      "features": [
+        {"name": "Conversational interface", "detail": "Uses Mistral's mistral-small model through LangChain."},
+        {"name": "Persistent history", "detail": "Stores chats and messages in PostgreSQL."},
+        {"name": "Chat management", "detail": "Supports creating, switching, and deleting conversations."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/GenAi-ChatBot", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/GenAi-ChatBot"}
+    },
+    {
+      "id": "proj-mistral-langchain-chatbot",
+      "slug": "mistral-langchain-chatbot",
+      "name": "Mistral LangChain Chatbot",
+      "category": "Generative AI",
+      "summary": "I built a terminal chatbot using Mistral AI and LangChain conversation history.",
+      "description": "I built a terminal-based conversational chatbot with Mistral AI and LangChain. It keeps system, human, and AI messages in conversation history and reads configuration from environment variables.",
+      "featured": true,
+      "order": 4,
+      "technologies": ["Python", "LangChain", "Mistral AI", "langchain-mistralai", "python-dotenv"],
+      "features": [
+        {"name": "Mistral integration", "detail": "Connects to Mistral AI through LangChain."},
+        {"name": "Conversation history", "detail": "Maintains system, human, and AI messages during the terminal session."},
+        {"name": "Environment configuration", "detail": "Uses environment variables for configuration."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/mistral-langchain-chatbot", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/mistral-langchain-chatbot"}
+    },
+    {
+      "id": "proj-fastapi-postgres",
+      "slug": "fastapi-postgres",
+      "name": "FastAPI + PostgreSQL",
+      "category": "Backend Development",
+      "summary": "I built a FastAPI REST API with SQLAlchemy and PostgreSQL connectivity.",
+      "description": "A backend API project demonstrating FastAPI routing, PostgreSQL connection testing, environment-based configuration, and Docker-ready structure.",
+      "featured": true,
+      "order": 5,
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker"],
+      "features": [
+        {"name": "REST endpoints", "detail": "Provides a basic API structure with health and database connectivity checks."},
+        {"name": "PostgreSQL integration", "detail": "Uses an environment-configured database connection."},
+        {"name": "Interactive API docs", "detail": "Includes FastAPI-generated Swagger documentation."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/FastApi-Postgres", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/FastApi-Postgres"}
+    },
+    {
+      "id": "proj-docker-fastapi",
+      "slug": "docker-fastapi",
+      "name": "Docker FastAPI",
+      "category": "Backend Development",
+      "summary": "I built and containerized a lightweight FastAPI REST API with Docker.",
+      "description": "I developed a small FastAPI service with root and health-check endpoints, interactive API documentation, and a Docker-based run configuration.",
+      "featured": false,
+      "order": 6,
+      "technologies": ["Python", "FastAPI", "Uvicorn", "Docker"],
+      "features": [
+        {"name": "REST endpoints", "detail": "Includes root and health-check routes."},
+        {"name": "Interactive API documentation", "detail": "Provides FastAPI Swagger and ReDoc documentation."},
+        {"name": "Containerized runtime", "detail": "Includes a Dockerfile for running the service in a container."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/Docker-FastApi", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/Docker-FastApi"}
+    },
+    {
+      "id": "proj-dna-sequence-similarity",
+      "slug": "dna-sequence-similarity",
+      "name": "DNA Sequence Similarity Scanner",
+      "category": "Python & Algorithms",
+      "summary": "A Flask application that compares uploaded DNA sequences using longest common subsequence.",
+      "description": "Independent project. I built a Flask tool that accepts two DNA sequence files, keeps valid DNA bases, computes the longest common subsequence with dynamic programming, and displays the matching sequence, similarity percentage, and DP table. The repository is named DNS-Similarity, but its implementation analyzes DNA sequences.",
+      "featured": false,
+      "order": 7,
+      "technologies": ["Python", "Flask", "HTML", "CSS", "Jinja", "Dynamic Programming"],
+      "features": [
+        {"name": "Sequence input", "detail": "Accepts two uploaded text files and retains valid DNA bases."},
+        {"name": "LCS comparison", "detail": "Computes the longest common subsequence using a dynamic programming table."},
+        {"name": "Results view", "detail": "Displays both cleaned sequences, the LCS, its length, and a similarity percentage."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/DNS-Similarity", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/DNS-Similarity"}
+    },
+    {
+      "id": "proj-prompt-library",
+      "slug": "prompt-library",
+      "name": "Prompt Library",
+      "category": "Prompt Engineering",
+      "summary": "I organized reusable prompt examples by technique and practical use case.",
+      "description": "Independent documentation project. I curated and organized examples covering zero-shot and few-shot prompting, role prompting, context engineering, structured outputs, prompt chaining, reflection, and prompt optimization.",
+      "featured": true,
+      "order": 8,
+      "technologies": ["Prompt Engineering", "Large Language Models", "Technical Documentation"],
+      "features": [
+        {"name": "Prompt techniques", "detail": "Organizes examples by prompting pattern and use case."},
+        {"name": "Reusable templates", "detail": "Provides structured prompts for practical AI application tasks."}
+      ],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/prompt-library", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/prompt-library"}
+    },
+    {
+      "id": "proj-leetcode-practice",
+      "slug": "leetcode-problem-solving",
+      "name": "LeetCode Problem Solving",
+      "category": "Programming Practice",
+      "summary": "My LeetCode practice repository, with verified solutions written in C++.",
+      "description": "Independent problem-solving practice. I maintain a public collection of LeetCode solutions in C++, using it to work through data structures, algorithms, and implementation details. The linked repository currently verifies C++ rather than Python solutions.",
+      "featured": false,
+      "order": 9,
+      "technologies": ["C++", "Data Structures & Algorithms"],
+      "links": [
+        {"label": "View source code", "url": "https://github.com/Arsalan5629/LeetCode", "type": "repository"}
+      ],
+      "source": {"type": "open-source", "url": "https://github.com/Arsalan5629/LeetCode"}
+    },
+    {
+      "id": "proj-personal-portfolio",
+      "slug": "personal-portfolio",
+      "name": "Personal Portfolio",
+      "category": "Web Development",
+      "summary": "A responsive Next.js and TypeScript portfolio bringing my verified work into one place.",
+      "description": "Independent project. I am adapting an existing Next.js application into a personal portfolio for my projects, education, skills, and completed QBS Co. internship. I customized the portfolio content, visual presentation, and metadata while retaining the existing Docker and GitHub Pages build paths. The source repository is private and the site has not been published.",
+      "featured": true,
+      "order": 10,
+      "technologies": ["Next.js", "React", "TypeScript", "CSS", "SQLite"],
+      "source": {"type": "private", "note": "The portfolio repository is private and the site has not been published."}
+    }
+  ],
+  "research": [],
+  "experience": [
+    {
+      "id": "exp-independent-projects",
+      "slug": "independent-software-projects",
+      "name": "Independent Software Projects",
+      "organisation": "Independent Software Projects",
+      "role": "AI & Software Developer",
+      "employmentType": "Independent Projects",
+      "period": {
+        "ongoing": true
+      },
+      "summary": "Build and document individual projects across computer vision, generative AI, backend services, and web development.",
+      "responsibilities": [
+        "Develop independent applications spanning computer vision, generative AI, and backend engineering.",
+        "Build web interfaces and APIs, connect data stores, and containerize services where appropriate.",
+        "Document source code, technology choices, and project outcomes."
+      ],
+      "systems": [
+        "Computer-vision and object-detection applications",
+        "Generative AI and conversational applications",
+        "REST APIs and data services",
+        "Web interfaces and portfolio delivery",
+        "Containerized application workflows"
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "OpenCV",
+        "YOLO11",
+        "LangChain",
+        "Mistral AI",
+        "PostgreSQL",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "relatedProjects": [
+        "proj-visiondetect-ai",
+        "proj-genai-chatbot",
+        "proj-mistral-langchain-chatbot",
+        "proj-fastapi-postgres",
+        "proj-docker-fastapi",
+        "proj-dna-sequence-similarity",
+        "proj-prompt-library",
+        "proj-leetcode-practice",
+        "proj-personal-portfolio"
+      ],
+      "featured": true
+    },
+    {
+      "id": "exp-qbs-internship",
+      "slug": "qbs-co-internship",
+      "name": "QBS Co. Internship",
+      "organisation": "QBS Co.",
+      "employmentType": "Internship",
+      "summary": "Completed an internship at QBS Co.",
+      "featured": true
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-maju",
+      "slug": "bs-computer-science-maju",
+      "name": "BS Computer Science",
+      "institution": "Mohammad Ali Jinnah University",
+      "degree": "Bachelor of Science",
+      "field": "Computer Science",
+      "location": "Karachi, Pakistan",
+      "featured": true,
+      "summary": "Pursuing a BS in Computer Science at Mohammad Ali Jinnah University in Karachi."
+    },
+    {
+      "id": "edu-intermediate-ghss-kakar",
+      "slug": "intermediate-government-higher-secondary-school-kakar",
+      "name": "Intermediate",
+      "institution": "Government Higher Secondary School, Kakar",
+      "degree": "Intermediate",
+      "featured": true
+    }
+  ],
+  "skills": [
+    {"id":"sk-python","slug":"python","name":"Python","category":"Programming Languages","depth":"working","summary":"Used across AI, backend, and software development projects.","featured":true,"technologies":["Python"]},
+    {"id":"sk-c","slug":"c","name":"C","category":"Programming Languages","depth":"working","summary":"Programming language used in development and coursework.","featured":false,"technologies":["C"]},
+    {"id":"sk-cpp","slug":"cpp","name":"C++","category":"Programming Languages","depth":"working","summary":"Programming language used in development and algorithm practice.","featured":true,"technologies":["C++"]},
+    {"id":"sk-javascript","slug":"javascript","name":"JavaScript","category":"Programming Languages","summary":"Used in the VisionDetect AI browser interface.","featured":false,"technologies":["JavaScript"]},
+    {"id":"sk-ai","slug":"artificial-intelligence","name":"Artificial Intelligence","category":"AI & Machine Learning","depth":"working","summary":"Area of study and project development.","featured":true,"technologies":["Artificial Intelligence"]},
+    {"id":"sk-ml-fundamentals","slug":"machine-learning-fundamentals","name":"Machine Learning Fundamentals","category":"AI & Machine Learning","depth":"working","summary":"Foundational machine learning concepts.","featured":false,"technologies":["Machine Learning"]},
+    {"id":"sk-computer-vision","slug":"computer-vision","name":"Computer Vision","category":"AI & Machine Learning","summary":"Applied in the VisionDetect AI object-detection project.","featured":true,"technologies":["Computer Vision"]},
+    {"id":"sk-yolo11","slug":"yolo11","name":"YOLO11","category":"AI & Machine Learning","summary":"Object-detection model used in VisionDetect AI.","featured":true,"technologies":["YOLO11"]},
+    {"id":"sk-opencv","slug":"opencv","name":"OpenCV","category":"AI & Machine Learning","summary":"Used in computer-vision and tracking projects.","featured":false,"technologies":["OpenCV"]},
+    {"id":"sk-generative-ai","slug":"generative-ai","name":"Generative AI","category":"Generative AI","depth":"working","summary":"Generative AI applications and projects.","featured":true,"technologies":["Generative AI"]},
+    {"id":"sk-llms","slug":"large-language-models","name":"Large Language Models","category":"Generative AI","depth":"working","summary":"Large language models and their use in conversational applications.","featured":true,"technologies":["LLMs"]},
+    {"id":"sk-langchain","slug":"langchain","name":"LangChain","category":"Generative AI","summary":"Used in Mistral-powered conversational applications.","featured":true,"technologies":["LangChain"]},
+    {"id":"sk-mistral","slug":"mistral-ai","name":"Mistral AI","category":"Generative AI","summary":"Model provider used in chatbot projects.","featured":true,"technologies":["Mistral AI"]},
+    {"id":"sk-prompt-engineering","slug":"prompt-engineering","name":"Prompt Engineering","category":"Generative AI","depth":"working","summary":"Prompt engineering techniques and reusable prompt patterns.","featured":true,"technologies":["Prompt Engineering"]},
+    {"id":"sk-fastapi","slug":"fastapi","name":"FastAPI","category":"Backend Development","depth":"working","summary":"Used to build REST APIs and backend services.","featured":true,"technologies":["FastAPI"]},
+    {"id":"sk-flask","slug":"flask","name":"Flask","category":"Backend Development","summary":"Used in the DNA Sequence Similarity Scanner.","featured":false,"technologies":["Flask"]},
+    {"id":"sk-rest-apis","slug":"rest-apis","name":"REST APIs","category":"Backend Development","depth":"working","summary":"REST API development, including FastAPI projects.","featured":false,"technologies":["REST APIs"]},
+    {"id":"sk-postgresql","slug":"postgresql","name":"PostgreSQL","category":"Databases","depth":"working","summary":"Relational database used in backend and chatbot projects.","featured":true,"technologies":["PostgreSQL"]},
+    {"id":"sk-sql","slug":"sql","name":"SQL","category":"Databases","depth":"working","summary":"Used with relational database projects.","featured":false,"technologies":["SQL"]},
+    {"id":"sk-sqlalchemy","slug":"sqlalchemy","name":"SQLAlchemy","category":"Databases","summary":"Used for database integration in the FastAPI + PostgreSQL project.","featured":false,"technologies":["SQLAlchemy"]},
+    {"id":"sk-html","slug":"html","name":"HTML","category":"Web Development","summary":"Used in the VisionDetect AI and DNA Sequence Similarity interfaces.","featured":false,"technologies":["HTML"]},
+    {"id":"sk-css","slug":"css","name":"CSS","category":"Web Development","summary":"Used in the VisionDetect AI and DNA Sequence Similarity interfaces.","featured":false,"technologies":["CSS"]},
+    {"id":"sk-streamlit","slug":"streamlit","name":"Streamlit","category":"Web Development","summary":"Used to build the GenAI ChatBot interface.","featured":false,"technologies":["Streamlit"]},
+    {"id":"sk-git","slug":"git","name":"Git","category":"Developer Tools & Platforms","depth":"working","summary":"Version control used across software projects.","featured":false,"technologies":["Git"]},
+    {"id":"sk-github","slug":"github","name":"GitHub","category":"Developer Tools & Platforms","depth":"working","summary":"Source hosting and project collaboration.","featured":false,"technologies":["GitHub"]},
+    {"id":"sk-docker","slug":"docker","name":"Docker","category":"Developer Tools & Platforms","depth":"working","summary":"Used to containerize FastAPI and computer-vision applications.","featured":true,"technologies":["Docker"]},
+    {"id":"sk-linux","slug":"linux","name":"Linux","category":"Operating Systems & Development Environment","depth":"working","summary":"Included in Arsalan's stated development skills.","featured":false,"technologies":["Linux"]},
+    {"id":"sk-dsa","slug":"data-structures-algorithms","name":"Data Structures & Algorithms","category":"Computer Science Fundamentals","depth":"working","summary":"Data structures and algorithms, including problem-solving practice.","featured":true,"technologies":["Data Structures","Algorithms"]},
+    {"id":"sk-team-communication","slug":"team-communication","name":"Communication","category":"Professional Skills","featured":true},
+    {"id":"sk-leadership-coordination","slug":"leadership-team-coordination","name":"Leadership & Team Coordination","category":"Professional Skills","summary":"Listed as a professional skill without claiming a formal leadership title.","featured":true},
+    {"id":"sk-problem-solving","slug":"problem-solving","name":"Problem-Solving","category":"Professional Skills","featured":true},
+    {"id":"sk-critical-thinking","slug":"critical-thinking","name":"Critical Thinking","category":"Professional Skills","featured":true},
+    {"id":"sk-time-management","slug":"time-management","name":"Time Management","category":"Professional Skills","featured":true},
+    {"id":"sk-adaptability","slug":"adaptability","name":"Adaptability","category":"Professional Skills","featured":true},
+    {"id":"sk-project-coordination","slug":"project-coordination","name":"Project Coordination","category":"Professional Skills","featured":true},
+    {"id":"sk-analytical-thinking","slug":"analytical-thinking","name":"Analytical Thinking","category":"Professional Skills","featured":true},
+    {"id":"sk-continuous-learning","slug":"continuous-learning","name":"Continuous Learning","category":"Professional Skills","featured":true}
+  ],
+  "publications": [],
+  "awards": [
+    {
+      "id": "award-livebits-appreciation",
+      "slug": "livebits-certificate-of-appreciation",
+      "name": "Certificate of Appreciation",
+      "organisation": "LiveBits",
+      "date": "2026-05-13",
+      "context": "Attended the guest speaker session “Behind the Breach: Understanding How Network & Database Vulnerabilities Are Exploited.”",
+      "summary": "Recognition for attending a LiveBits guest speaker session.",
+      "media": [
+        {
+          "type": "image",
+          "url": "/media/certificate-of-appreciation.webp",
+          "title": "Certificate of Appreciation",
+          "alt": "LiveBits Certificate of Appreciation awarded to Arsalan Ali for attending the Behind the Breach guest speaker session"
+        }
+      ],
+      "featured": true
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-computer-vision-foundations",
+      "slug": "computer-vision-foundations",
+      "name": "Computer Vision Foundations",
+      "issuer": "Ultralytics Academy",
+      "issued": "2026-09-12",
+      "credentialId": "b6affae2-f723-4bdf-951a-2a20541f7a4b",
+      "verificationUrl": "https://academy.ultralytics.com/courses/computer-vision-foundations/certificate/b6affae2-f723-4bdf-951a-2a20541f7a4b",
+      "summary": "Completed the Computer Vision Foundations course; the certificate identifies the credential as Ultralytics Fundamentals Certified.",
+      "media": [
+        {
+          "type": "image",
+          "url": "/media/computer-vision-foundations.webp",
+          "title": "Computer Vision Foundations certificate",
+          "alt": "Ultralytics Academy Computer Vision Foundations certificate for Arsalan Ali, completed September 12, 2026"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "cert-intro-ai",
+      "slug": "introduction-to-artificial-intelligence",
+      "name": "Introduction to Artificial Intelligence",
+      "issuer": "LinkedIn Learning",
+      "issued": "2026-07-21",
+      "summary": "Course covering AI literacy and artificial intelligence.",
+      "media": [
+        {
+          "type": "image",
+          "url": "/media/introduction-to-artificial-intelligence.webp",
+          "title": "Introduction to Artificial Intelligence certificate",
+          "alt": "LinkedIn Learning certificate awarded to Arsalan Ali for completing Introduction to Artificial Intelligence on July 21, 2026"
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "cert-industrial-networking",
+      "slug": "industrial-networking-essentials",
+      "name": "Industrial Networking Essentials",
+      "issuer": "Cisco Networking Academy through NANOTECHX",
+      "issued": "2026-01-17",
+      "summary": "Completed the Industrial Networking Essentials course.",
+      "media": [
+        {
+          "type": "image",
+          "url": "/media/industrial-networking-essentials.webp",
+          "title": "Industrial Networking Essentials certificate",
+          "alt": "Cisco Networking Academy certificate awarded to Arsalan Abro for completing Industrial Networking Essentials on January 17, 2026"
+        }
+      ],
+      "featured": true
+    }
+  ],
+  "leadership": [],
+  "volunteering": [],
+  "languages": [],
+  "future": {
+    "statement": "Continue developing practical AI systems while strengthening software engineering fundamentals.",
+    "directions": [
+      {"id":"direction-ai-apps","label":"Build more applied AI projects","horizon":"current","detail":"Develop AI applications and software projects.","relatedSkills":["sk-python","sk-generative-ai","sk-fastapi"]},
+      {"id":"direction-full-stack","label":"Strengthen software engineering","horizon":"exploring","detail":"Continue developing backend, database, and software engineering skills.","relatedSkills":["sk-fastapi","sk-postgresql","sk-rest-apis"]}
+    ]
+  }
+}

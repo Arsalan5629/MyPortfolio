@@ -1,0 +1,379 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 380px;
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+.presenceBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-tight) var(--space-snug);
+  border-bottom: 1px solid var(--rule);
+  background: var(--fill-faint);
+  font-size: 0.8125rem;
+}
+
+.presenceStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-tight);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dotOnline {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.dotAway {
+  background: #f59e0b;
+}
+
+.dotOffline {
+  background: var(--ink-faint);
+}
+
+.dotConnecting {
+  background: var(--signal);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+.pingButton {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pingButton:hover:not(:disabled) {
+  background: var(--fill);
+  color: var(--ink-bright);
+}
+
+.pingButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.securityBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-snug);
+  font-size: 0.75rem;
+  color: var(--ink-quiet);
+  border-bottom: 1px solid var(--rule);
+  background: var(--fill-faint);
+}
+
+.lockIcon {
+  width: 12px;
+  height: 12px;
+  color: var(--ink-quiet);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-snug);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+}
+
+.emptyState {
+  margin: auto;
+  text-align: center;
+  padding: var(--space);
+  color: var(--ink-quiet);
+  font-size: 0.875rem;
+  max-width: 300px;
+}
+
+.emptyStateTitle {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--ink-bright);
+}
+
+.messageRow {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+}
+
+.messageVisitor {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.messageHost {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.messageBubble {
+  padding: 8px 12px;
+  border-radius: var(--radius-card);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.bubbleVisitor {
+  background: var(--fill-strong);
+  color: var(--ink-bright);
+  border: 1px solid var(--rule-strong);
+  border-bottom-right-radius: 2px;
+  box-shadow: var(--lift-subtle);
+}
+
+.bubbleHost {
+  background: var(--fill-faint);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-bottom-left-radius: 2px;
+  box-shadow: var(--lift-subtle);
+}
+
+.audioBubble {
+  padding: 6px 8px;
+}
+
+.messageMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--ink-faint);
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--ink-quiet);
+  font-weight: 600;
+}
+
+.inputBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tight);
+  padding: var(--space-snug);
+  border-top: 1px solid var(--rule);
+  background: var(--surface-raised);
+}
+
+.textInput {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  padding: var(--space-tight) var(--space-snug);
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.textInput::placeholder {
+  color: var(--ink-faint);
+}
+
+.textInput:focus {
+  border-color: var(--line-strong);
+}
+
+.sendButton {
+  flex-shrink: 0;
+  appearance: none;
+  background: var(--fill);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  padding: var(--space-tight) var(--space);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  background: var(--fill-strong);
+  color: var(--ink-bright);
+}
+
+.sendButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.introCard {
+  margin: auto;
+  max-width: 320px;
+  width: 100%;
+  padding: var(--space);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  text-align: center;
+}
+
+.introIcon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.introTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink-bright);
+  margin: 0;
+}
+
+.introSubtitle {
+  font-size: 0.8125rem;
+  color: var(--ink-quiet);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.introForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  margin-top: 8px;
+}
+
+.nameBadge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px var(--space-snug);
+  background: var(--fill-faint);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink-quiet);
+}
+
+.changeNameBtn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-bright);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.6875rem;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.presenceActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hostLink {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-quiet);
+  background: var(--fill-faint);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.hostLink:hover {
+  background: var(--fill-strong);
+  border-color: var(--rule-strong);
+  color: var(--ink-bright);
+}
+
+.hostIntroNote {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.hostIntroLink {
+  color: var(--ink-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+.hostIntroLink:hover {
+  opacity: 0.8;
+}
+@media (max-width: 640px) {
+  .presenceBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .presenceActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .inputBar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .sendButton {
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .textInput {
+    font-size: 16px;
+  }
+
+  .messageRow {
+    max-width: 90%;
+  }
+
+  .introCard {
+    padding: var(--space-snug);
+  }
+}

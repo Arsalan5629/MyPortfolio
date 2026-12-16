@@ -1,0 +1,42 @@
+services:
+  portfolio-os:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: portfolio-os
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    environment:
+      - NODE_ENV=production
+      - PORT=80
+      - HOSTNAME=0.0.0.0
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10sservices:
+  portfolio-os:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: portfolio-os
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
