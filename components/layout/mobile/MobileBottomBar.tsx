@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { MetaphorMark } from '@/components/metaphors/MetaphorMark';
-import { ProfileAvatar } from '@/components/layout/ProfileAvatar';
 import type { MetaphorMark as MarkName } from '@/lib/categories';
 import { useRipple } from '@/hooks/useRipple';
 import styles from '../MobileNav.module.css';
@@ -18,13 +17,12 @@ interface MobileBottomBarProps {
   destinations: PrimaryDestination[];
   drawerOpen: boolean;
   onToggleDrawer: () => void;
-  profile?: { name: string; avatar?: string };
 }
 
  
 
 
-export function MobileBottomBar({ destinations, drawerOpen, onToggleDrawer, profile }: MobileBottomBarProps) {
+export function MobileBottomBar({ destinations, drawerOpen, onToggleDrawer }: MobileBottomBarProps) {
   const pathname = usePathname();
   const { ripples, triggerRipple } = useRipple();
 
@@ -51,13 +49,8 @@ export function MobileBottomBar({ destinations, drawerOpen, onToggleDrawer, prof
               <span key={r.id} className={styles.tabRipple} style={{ left: r.x, top: r.y }} />
             ))}
             <span className={styles.tabIcon}>
-              {tab.href === '/' && profile?.name ? (
-                <ProfileAvatar
-                  name={profile.name}
-                  avatar={profile.avatar}
-                  size={18}
-                  className={styles.tabAvatar}
-                />
+              {tab.href === '/' ? (
+                <span className={styles.tabAvatar} aria-hidden="true">A</span>
               ) : (
                 <MetaphorMark name={tab.mark} size={18} />
               )}

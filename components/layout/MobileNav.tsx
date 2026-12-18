@@ -87,7 +87,6 @@ export function MobileNav({ onOpenSearch, profile, startupName, appearance = 'sy
         destinations={primaryDestinations}
         drawerOpen={isOpen}
         onToggleDrawer={toggle}
-        profile={profile}
       />
       
       <MobileDrawer

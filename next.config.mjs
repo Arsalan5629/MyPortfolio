@@ -9,6 +9,7 @@ const deploymentTimestamp =
   Date.now().toString();
 
 const nextConfig = {
+  devIndicators: false,
   ...(process.env.GITHUB_PAGES === 'true' ? { output: 'export', trailingSlash: true } : {}),
    
    

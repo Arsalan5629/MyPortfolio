@@ -1163,7 +1163,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 15vw, 4.4rem);
+    font-size: clamp(2.65rem, 12vw, 3.8rem);
   }
 
   .heroLead {
@@ -1191,6 +1191,187 @@
   .projectActions {
     gap: 0.9rem;
   }
+}
+
+@media (max-width: 56rem) {
+  .page {
+    padding-top: calc(3.25rem + env(safe-area-inset-top, 0px) + 1.25rem);
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+[data-appearance='light'] .page {
+  --home-heading: #172033;
+  --home-copy: #354052;
+  --home-muted: #505b6d;
+  --home-subtle: #626d7e;
+  --home-accent: #5b3b99;
+  --home-border: rgba(15, 23, 42, 0.14);
+  --home-surface: #ffffff;
+  --home-surface-soft: #f1f4f8;
+}
+
+[data-appearance='sepia'] .page {
+  --home-heading: #292116;
+  --home-copy: #403525;
+  --home-muted: #584a38;
+  --home-subtle: #6b5a45;
+  --home-accent: #6b3f1d;
+  --home-border: rgba(41, 33, 22, 0.16);
+  --home-surface: #fbf6ee;
+  --home-surface-soft: #efe6d8;
+}
+
+[data-appearance='light'] .page .eyebrow,
+[data-appearance='sepia'] .page .eyebrow,
+[data-appearance='light'] .page .heroNote,
+[data-appearance='sepia'] .page .heroNote,
+[data-appearance='light'] .page .socialLinks a,
+[data-appearance='sepia'] .page .socialLinks a,
+[data-appearance='light'] .page .sectionDescription,
+[data-appearance='sepia'] .page .sectionDescription,
+[data-appearance='light'] .page .educationCard p,
+[data-appearance='sepia'] .page .educationCard p,
+[data-appearance='light'] .page .timelineMeta,
+[data-appearance='sepia'] .page .timelineMeta,
+[data-appearance='light'] .page .resumeNote,
+[data-appearance='sepia'] .page .resumeNote {
+  color: var(--home-subtle);
+}
+
+[data-appearance='light'] .page .hero h1,
+[data-appearance='sepia'] .page .hero h1,
+[data-appearance='light'] .page .sectionHeading h2,
+[data-appearance='sepia'] .page .sectionHeading h2,
+[data-appearance='light'] .page .aboutLead,
+[data-appearance='sepia'] .page .aboutLead,
+[data-appearance='light'] .page .educationCard h3,
+[data-appearance='sepia'] .page .educationCard h3,
+[data-appearance='light'] .page .timelineItem h3,
+[data-appearance='sepia'] .page .timelineItem h3,
+[data-appearance='light'] .page .toolkit h3,
+[data-appearance='sepia'] .page .toolkit h3,
+[data-appearance='light'] .page .problemSolvingPanel h3,
+[data-appearance='sepia'] .page .problemSolvingPanel h3 {
+  color: var(--home-heading);
+}
+
+[data-appearance='light'] .page .heroLead,
+[data-appearance='sepia'] .page .heroLead,
+[data-appearance='light'] .page .timelineItem p,
+[data-appearance='sepia'] .page .timelineItem p,
+[data-appearance='light'] .page .problemSolvingPanel p,
+[data-appearance='sepia'] .page .problemSolvingPanel p,
+[data-appearance='light'] .page .emptyState,
+[data-appearance='sepia'] .page .emptyState {
+  color: var(--home-copy);
+}
+
+[data-appearance='light'] .page .secondaryButton,
+[data-appearance='sepia'] .page .secondaryButton {
+  border-color: var(--home-border);
+  background: var(--home-surface);
+  color: var(--home-heading);
+}
+
+[data-appearance='light'] .page .allProjectsLink,
+[data-appearance='sepia'] .page .allProjectsLink,
+[data-appearance='light'] .page .hero h1 span,
+[data-appearance='sepia'] .page .hero h1 span,
+[data-appearance='light'] .page .textLink,
+[data-appearance='sepia'] .page .textLink,
+[data-appearance='light'] .page .timelineItem .timelineOrganisation,
+[data-appearance='sepia'] .page .timelineItem .timelineOrganisation,
+[data-appearance='light'] .page .educationField,
+[data-appearance='sepia'] .page .educationField,
+[data-appearance='light'] .page .projectMeta,
+[data-appearance='sepia'] .page .projectMeta,
+[data-appearance='light'] .page .skillPills a,
+[data-appearance='sepia'] .page .skillPills a {
+  color: var(--home-accent);
+}
+
+[data-appearance='light'] .page .aboutGrid,
+[data-appearance='sepia'] .page .aboutGrid,
+[data-appearance='light'] .page .problemSolvingPanel,
+[data-appearance='sepia'] .page .problemSolvingPanel,
+[data-appearance='light'] .page .educationCard,
+[data-appearance='sepia'] .page .educationCard {
+  border-color: var(--home-border);
+  background: var(--home-surface);
+}
+
+[data-appearance='light'] .page .focusTags span,
+[data-appearance='sepia'] .page .focusTags span,
+[data-appearance='light'] .page .skillPills a,
+[data-appearance='sepia'] .page .skillPills a,
+[data-appearance='light'] .page .skillPills .languagePill,
+[data-appearance='sepia'] .page .skillPills .languagePill {
+  border-color: var(--home-border);
+  background: var(--home-surface-soft);
+  color: var(--home-copy);
+}
+
+[data-appearance='light'] .page .projectCard,
+[data-appearance='sepia'] .page .projectCard {
+  border-color: var(--home-border);
+  background: var(--home-surface);
+}
+
+[data-appearance='light'] .page .projectBody h3,
+[data-appearance='sepia'] .page .projectBody h3 {
+  color: var(--home-heading);
+}
+
+[data-appearance='light'] .page .projectSummary,
+[data-appearance='sepia'] .page .projectSummary,
+[data-appearance='light'] .page .techList li,
+[data-appearance='sepia'] .page .techList li,
+[data-appearance='light'] .page .privateLabel,
+[data-appearance='sepia'] .page .privateLabel {
+  color: var(--home-muted);
+}
+
+[data-appearance='light'] .page .techList li,
+[data-appearance='sepia'] .page .techList li {
+  border-color: var(--home-border);
+}
+
+[data-appearance='light'] .page .timeline,
+[data-appearance='sepia'] .page .timeline {
+  border-left-color: var(--home-border);
+}
+
+[data-appearance='light'] .page .timelineMarker,
+[data-appearance='sepia'] .page .timelineMarker {
+  background: var(--home-surface);
+}
+
+[data-appearance='light'] .page .emptyState,
+[data-appearance='sepia'] .page .emptyState {
+  border-color: var(--home-border);
+}
+
+[data-appearance='light'] .page .contactSection > div > p:last-child,
+[data-appearance='sepia'] .page .contactSection > div > p:last-child {
+  color: #e2e5eb;
+}
+
+[data-appearance='light'] .page .socialLinks a:hover,
+[data-appearance='sepia'] .page .socialLinks a:hover,
+[data-appearance='light'] .page .allProjectsLink:hover,
+[data-appearance='sepia'] .page .allProjectsLink:hover,
+[data-appearance='light'] .page .textLink:hover,
+[data-appearance='sepia'] .page .textLink:hover,
+[data-appearance='light'] .page .skillPills a:hover,
+[data-appearance='sepia'] .page .skillPills a:hover {
+  color: var(--home-accent);
+}
+
+[data-appearance='light'] .page .skillPills a:hover,
+[data-appearance='sepia'] .page .skillPills a:hover {
+  border-color: var(--home-accent);
+  background: var(--home-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
