@@ -211,6 +211,7 @@ export default async function HomePage() {
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -308,9 +309,37 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className={`${styles.section} ${styles.resumeSection}`} id="resume">
+        <SectionHeading
+          number="06"
+          eyebrow="Resume"
+          title="My current resume."
+          description="View the PDF in a new tab or download a copy."
+        />
+        <div className={styles.heroActions}>
+          <a
+            className={styles.primaryButton}
+            href={publicAssetUrl('/resume.pdf')}
+            target="_blank"
+            rel="noreferrer"
+            data-analytics-action="resume_view"
+          >
+            View resume <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className={styles.secondaryButton}
+            href={publicAssetUrl('/resume.pdf')}
+            download="Arsalan_Ali_CV.pdf"
+            data-analytics-action="resume"
+          >
+            Download resume <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
       <section className={styles.contactSection} id="contact">
         <div>
-          <p className={styles.eyebrow}>05 / Contact</p>
+          <p className={styles.eyebrow}>07 / Contact</p>
           <h2>Let&apos;s build something useful.</h2>
           <p>For project conversations and professional enquiries, reach me through email or connect on LinkedIn.</p>
         </div>

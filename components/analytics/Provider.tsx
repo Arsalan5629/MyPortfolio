@@ -56,9 +56,12 @@ export function AnalyticsProvider() {
       const section = sectionEl?.getAttribute('data-analytics-section') || undefined;
 
       if (
-        targetId.toLowerCase().includes('resume') ||
-        el.getAttribute('href')?.endsWith('.pdf') ||
-        el.getAttribute('data-analytics-action') === 'resume'
+        el.getAttribute('data-analytics-action') !== 'resume_view' &&
+        (
+          targetId.toLowerCase().includes('resume') ||
+          el.getAttribute('href')?.endsWith('.pdf') ||
+          el.getAttribute('data-analytics-action') === 'resume'
+        )
       ) {
         tracker.resumeDownload(targetId);
       } else {

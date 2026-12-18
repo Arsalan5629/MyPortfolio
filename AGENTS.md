@@ -6,7 +6,7 @@ This repository powers **Arsalan Abro's personal portfolio**. Visitor-facing ide
 The canonical structured profile and project facts live in `content/portfolio.json`; generated SQLite and vector-search artifacts must be kept in sync with it. Components may contain presentation copy, but personal claims and factual details must come from verified evidence.
 
 > [!NOTE]
-> **Evidence and attribution**: Do not invent dates, internship projects or duties, certifications, languages, achievements, or individual tasks for collaborative work. The Tracker Failure Simulator is credited as collaboration with Noman Ali; public history does not establish Arsalan's task-level contribution. The QBS Co. internship is verified, but specific responsibilities and dates are not. Languages and a downloadable resume remain unpublished pending confirmation.
+> **Evidence and attribution**: Do not invent dates, internship projects or duties, certifications, languages, achievements, or individual tasks for collaborative work. The Tracker Failure Simulator is credited as collaboration with Noman Ali; public history does not establish Arsalan's task-level contribution. The QBS Co. internship is verified, but specific responsibilities and dates are not. Languages remain unpublished pending confirmation. The user-provided resume is published as `public/resume.pdf` and linked from the homepage Resume section.
 >
 > The sole portfolio dataset is `content/portfolio.json`. Do not create a duplicate profile dataset.
 
