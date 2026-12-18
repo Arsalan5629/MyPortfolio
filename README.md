@@ -1,276 +1,178 @@
-<div align="center">
+# Arsalan Abro | Personal Portfolio
 
-# ✨ Arsalan Abro | Personal Portfolio
-
-### AI & Software Developer | Computer Science Student
-
-A modern, responsive personal portfolio showcasing my journey in software development, artificial intelligence, computer vision, and backend engineering.
-
-<br/>
-
-<a href="https://arsalan5629.github.io/MyPortfolio/">
-  <img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Visit_Portfolio-00C9A7?style=for-the-badge" alt="Live Demo"/>
-</a>
-<a href="https://github.com/Arsalan5629/MyPortfolio">
-  <img src="https://img.shields.io/badge/GitHub-View_Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
-</a>
-
-<br/><br/>
+[![Live Portfolio](https://img.shields.io/badge/LIVE_PORTFOLIO-Visit-00C9A7?style=for-the-badge)](https://arsalan5629.github.io/MyPortfolio/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-View_Source-181717?style=for-the-badge&logo=github)](https://github.com/Arsalan5629/MyPortfolio)
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/Arsalan5629/MyPortfolio?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Arsalan5629/MyPortfolio?style=flat-square)
 ![GitHub stars](https://img.shields.io/github/stars/Arsalan5629/MyPortfolio?style=flat-square)
-![License](https://img.shields.io/badge/License-Personal%20Project-blue?style=flat-square)
 
-</div>
+A responsive Next.js portfolio for Arsalan Abro, a Computer Science student focused on practical AI, computer-vision, and backend applications.
 
----
+**Live portfolio:** https://arsalan5629.github.io/MyPortfolio/
 
-## 👨‍💻 About the Project
+## Highlights
 
-Welcome to my personal portfolio!
+- Verified portfolio data sourced from `content/portfolio.json`
+- SQLite-backed profile and project data through `portfolio.db`
+- Semantic search and portfolio assistant with local embeddings
+- Project, skill, education, experience, and credential views
+- AI portfolio chat with streaming LLM responses
+- Command menu and portfolio-wide search
+- Serverless-capable WebRTC P2P direct chat
+- Private host console for managing visitor conversations
+- Voice notes, delivery receipts, unread counts, and read receipts
+- Optional PWA background mode, notifications, and wake lock
+- Responsive desktop, tablet, and mobile layouts
+- Docker deployment and automated GitHub Pages builds
 
-This website represents my professional journey, technical skills, academic background, and independent software projects.
-
-I am a Computer Science student at Mohammad Ali Jinnah University, interested in developing practical solutions using Artificial Intelligence, Machine Learning, Computer Vision, Generative AI, and modern web technologies.
-
-The portfolio is designed with a clean interface, responsive layouts, and organized sections to make exploring my work simple and enjoyable.
-
-## 🚀 Live Demo
-
-Explore the deployed version of my portfolio:
-
-**[👉 Visit My Live Portfolio](https://arsalan5629.github.io/MyPortfolio/)**
-
-The website is hosted using GitHub Pages.
-
-## ✨ Key Features
-
-- **Personal Introduction:** Learn about my background and interests.
-- **Projects Showcase:** Explore my software development and AI projects.
-- **Technical Skills:** Discover my programming languages, frameworks, and tools.
-- **Experience:** View my professional and independent project experience.
-- **Education:** Explore my academic background.
-- **Certifications & Achievements:** Review my professional learning and accomplishments.
-- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
-- **Interactive Navigation:** Easily navigate between portfolio sections.
-- **Search Functionality:** Find relevant portfolio content.
-- **Docker Support:** Run the application locally inside a Docker container.
-
-## 🛠️ Technology Stack
-
-The project is developed using modern web technologies.
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Next.js 15 | React-based web framework |
-| React 19 | User interface development |
-| TypeScript | Type-safe development |
-| CSS | Styling and responsive layouts |
-| SQLite | Data storage |
-| Docker | Application containerization |
-| Git & GitHub | Version control and source code hosting |
-| GitHub Actions | Automated deployment |
-| GitHub Pages | Website hosting |
+| Next.js 15 | Application framework and routing |
+| React 19 | Interactive user interface |
+| TypeScript | Type-safe application code |
+| SQLite / better-sqlite3 | Structured portfolio data |
+| Transformers.js / vector embeddings | Semantic portfolio search |
+| WebRTC | Direct browser-to-browser communication |
+| Upstash Redis REST | Optional serverless P2P signaling state |
+| Docker | Containerized production deployment |
+| GitHub Actions | Validation and GitHub Pages deployment |
 
-### Technology Badges
+## Featured Work
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white"/>
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-<img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white"/>
-<img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
-<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white"/>
-
-</div>
-
-## 📂 Featured Projects
-
-Some of the projects showcased in my portfolio include:
-
-| Project | Description | Technologies |
+| Project | Summary | Repository |
 |---|---|---|
-| VisionDetect AI | Image and video object detection application | Python, YOLO11, FastAPI, OpenCV |
-| GenAI ChatBot | AI chatbot with persistent conversation history | Python, Streamlit, LangChain, PostgreSQL |
-| Mistral LangChain Chatbot | AI-powered terminal chatbot | Python, Mistral AI, LangChain |
-| FastAPI + PostgreSQL | Backend REST API development | FastAPI, PostgreSQL, SQLAlchemy |
-| DNA Sequence Similarity Scanner | DNA sequence comparison application | Python, Flask |
-| Prompt Library | Organized collection of reusable prompts | Prompt Engineering, LLMs |
-| Personal Portfolio | Responsive personal portfolio website | Next.js, React, TypeScript |
+| VisionDetect AI | Browser-based image and video detection with configurable YOLO11 inference | [Source](https://github.com/Arsalan5629/VisionDetect-AI) |
+| GenAI ChatBot | Streamlit chatbot with Mistral, LangChain, and PostgreSQL chat history | [Source](https://github.com/Arsalan5629/GenAi-ChatBot) |
+| Mistral LangChain Chatbot | Terminal chatbot with Mistral AI and LangChain conversation history | [Source](https://github.com/Arsalan5629/mistral-langchain-chatbot) |
+| FastAPI + PostgreSQL | REST API with FastAPI, SQLAlchemy, and PostgreSQL | [Source](https://github.com/Arsalan5629/FastApi-Postgres) |
+| DNA Sequence Similarity Scanner | Flask application for DNA sequence comparison | [Source](https://github.com/Arsalan5629/DNS-Similarity) |
+| Prompt Library | Organized collection of reusable prompt examples | [Source](https://github.com/Arsalan5629/prompt-library) |
 
-Explore the live website for more details about these projects.
-
-## ⚙️ Run Locally
-
-Follow these steps to run the portfolio on your local machine.
+## Local Development
 
 ### Prerequisites
 
-Make sure you have installed:
-
-- Node.js 22 LTS
+- Node.js 22
 - npm
-- Git
 
-### 1. Clone the Repository
+### Setup
 
 ```bash
 git clone https://github.com/Arsalan5629/MyPortfolio.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd MyPortfolio
-```
-
-### 3. Install Dependencies
-
-```bash
 npm install
-```
-
-### 4. Start the Development Server
-
-```bash
 npm run dev
 ```
 
-### 5. Open in Your Browser
+Open `http://localhost:3000`.
 
-Visit:
+Before building or starting the application, keep the canonical JSON, SQLite database, and vector index synchronized:
 
-```text
-http://localhost:3000
+```bash
+npm run validate
+npm run index
+npm run build
+npm run start
 ```
 
-Your portfolio should now be running locally!
+Use `npm run typecheck`, `npm run lint`, or `npm test` for targeted verification.
 
-## 🐳 Run Using Docker
+## Data and Search Pipeline
 
-This project also supports Docker for local containerized deployment.
+`content/portfolio.json` is the sole canonical source for portfolio facts. Generated data must remain synchronized with it:
 
-### Prerequisites
+1. Validate the content structure with `npm run validate`.
+2. Generate `portfolio.db` and vector-search artifacts with `npm run index`.
+3. Build the Next.js application.
+4. Keep visitor-facing components aligned with the verified data.
 
-- Docker
-- Docker Compose
+Do not add profile facts, projects, credentials, dates, or responsibilities outside `content/portfolio.json` without verified evidence.
 
-### 1. Build and Start the Container
+## P2P Direct Communication
+
+The portfolio can host direct browser-to-browser conversations over WebRTC DataChannels.
+
+- `/direct` is the private owner console
+- `/api/p2p/signal` provides SDP/ICE signaling and relay fallback
+- The public channel is derived from the active portfolio profile email
+- Visitor sessions are isolated in separate chatrooms
+- Text, Opus voice notes, read receipts, unread counts, and presence are supported
+- Persistent deployments can use an in-memory signaling store
+- Serverless deployments can share signaling state through Upstash Redis
+
+Copy `.env.example` to `.env.local` for optional configuration. P2P signaling uses `P2P_SIGNALING_MODE`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`. Protect the host route with `P2P_HOST_SECRET` and optional host alerting with `P2P_ALERT_WEBHOOK_URL`.
+
+GitHub Pages is a static deployment and intentionally omits server-backed routes, including `/direct` and `/api/p2p/signal`. Run the full Next.js server with Docker or on a persistent/serverless Node.js host for P2P features.
+
+## Analytics
+
+The optional analytics dashboard is available at `/analytics`. Configure credentials with:
+
+```text
+ANALYTICS_ADMIN_EMAIL
+ANALYTICS_ADMIN_PASSWORD
+ANALYTICS_ADMIN_SECRET
+ANALYTICS_SNAPSHOT_DIR
+```
+
+Authentication is enforced server-side with an HttpOnly, signed session cookie.
+
+## Docker
+
+The Docker image runs on port `80` internally and maps it to host port `8080`.
 
 ```bash
 docker compose up --build -d
-```
-
-### 2. Check Running Containers
-
-```bash
 docker compose ps
-```
-
-### 3. Open the Portfolio
-
-Visit:
-
-```text
-http://localhost:3000
-```
-
-### 4. View Container Logs
-
-```bash
 docker compose logs -f portfolio-os
 ```
 
-### 5. Stop the Container
+Open `http://localhost:8080`.
+
+Stop the container with:
 
 ```bash
 docker compose down
 ```
 
-## 🌐 Deployment
+## Deployment
 
-The portfolio is deployed through **GitHub Pages** using GitHub Actions.
+The GitHub Actions workflow validates the portfolio content, builds the static export, and deploys `out/` to GitHub Pages.
 
-Deployment workflow:
+Server-only pages and APIs are omitted from the GitHub Pages build. Use Docker or a compatible Node.js host for the complete application, including P2P direct chat and analytics.
 
-1. Push the latest changes to the `main` branch.
-2. GitHub Actions automatically builds the project.
-3. The production website is exported into the `out/` directory.
-4. GitHub Pages publishes the generated website.
-5. The updated portfolio becomes available through the live demo link.
-
-**Live Website:** 
-
-https://arsalan5629.github.io/MyPortfolio/
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-MyPortfolio/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
-│
-├── app/
-├── components/
-├── config/
-├── content/
-├── docs/
-├── hooks/
-├── lib/
-├── public/
-├── scripts/
-├── styles/
-├── tests/
-├── types/
-│
-├── Dockerfile
-├── docker-compose.yml
-├── next.config.mjs
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── README.md
+.github/workflows/    GitHub Pages deployment
+app/                  Next.js routes and API handlers
+components/           Reusable UI and feature components
+config/               Portfolio source and deployment configuration
+content/              Canonical portfolio JSON
+docs/                 Additional project documentation
+hooks/                React hooks
+lib/                  Database, indexing, P2P, search, and server utilities
+public/               Static assets
+scripts/              Validation and indexing tools
+styles/               Global and shared styles
+tests/                Validation and behavior tests
+types/                Shared TypeScript types
 ```
 
-## 🎓 About Me
+## About Arsalan
 
-**Arsalan Abro**
+Arsalan Abro is a BS Computer Science student at Mohammad Ali Jinnah University in Karachi. His interests include artificial intelligence, computer vision, generative AI, large language models, prompt engineering, backend development, and software engineering.
 
-Computer Science Student | AI & Software Developer
+## Contact
 
-I enjoy building practical software applications, exploring emerging technologies, and continuously improving my development skills.
-
-My areas of interest include:
-
-- Artificial Intelligence & Machine Learning
-- Computer Vision
-- Generative AI & Large Language Models
-- Prompt Engineering
-- Backend Development
-- Software Engineering
-
-## 📬 Contact & Connect
-
-I'm always interested in connecting with developers, collaborating on interesting projects, and exploring new opportunities.
-
-- **Email:** arsalanabro1989@gmail.com
-- **GitHub:** [Arsalan5629](https://github.com/Arsalan5629)
-- **Portfolio:** [Visit My Website](https://arsalan5629.github.io/MyPortfolio/)
+- Email: [arsalanabro1989@gmail.com](mailto:arsalanabro1989@gmail.com)
+- GitHub: [Arsalan5629](https://github.com/Arsalan5629)
+- LinkedIn: [Arsalan Abro](https://www.linkedin.com/in/arsalan-ali-08b74b282/)
+- Portfolio: https://arsalan5629.github.io/MyPortfolio/
 
 ---
 
-<div align="center">
-
-### ⭐ Thank you for visiting my portfolio!
-
-If you find my work interesting, consider giving this repository a star.
-
-**Designed & Developed by Arsalan Abro**
-
-© 2026 Arsalan Abro. All Rights Reserved.
-
-</div>
+Designed and developed by Arsalan Abro.
