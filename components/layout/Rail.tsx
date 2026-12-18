@@ -6,13 +6,12 @@
 
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CATEGORIES } from '@/lib/categories';
 import { portfolioConfig } from '@/config/portfolio.config';
-import { publicAssetUrl } from '@/lib/asset-url';
 import { MetaphorMark } from '@/components/metaphors/MetaphorMark';
+import { ProfileAvatar } from '@/components/layout/ProfileAvatar';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { MobileNav } from './MobileNav';
 import type { AppearanceChoice } from '@/lib/theme';
@@ -88,31 +87,7 @@ export function Rail({
     <>
     <nav className={styles.rail} data-open={open} aria-label="Sections">
       <Link href="/" className={styles.home} aria-label={`${profile.name} — about`} aria-current={pathname === '/' ? 'page' : undefined}>
-        <span
-          style={{
-            width: 22,
-            height: 22,
-            position: 'relative',
-            borderRadius: '50%',
-            overflow: 'hidden',
-            flexShrink: 0,
-            border: pathname === '/' ? '2px solid var(--signal)' : '1px solid var(--rule-strong)',
-            display: 'inline-flex',
-          }}
-        >
-          {profile.avatar ? (
-            <Image
-              src={publicAssetUrl(profile.avatar)}
-              alt={profile.name}
-              width={22}
-              height={22}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          ) : (
-            <span style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 600, color: 'var(--ink-quiet)' }}>{profile.name.charAt(0)}</span>
-          )}
-        </span>
-        
+        <ProfileAvatar name={profile.name} avatar={profile.avatar} active={pathname === '/'} />
 
         <span className={styles.itemLabel}>{profile.name}</span>
       </Link>

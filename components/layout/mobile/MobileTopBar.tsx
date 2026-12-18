@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { publicAssetUrl } from '@/lib/asset-url';
+import { ProfileAvatar } from '@/components/layout/ProfileAvatar';
 import styles from '../MobileNav.module.css';
 
 interface MobileTopBarProps {
@@ -19,32 +18,7 @@ export function MobileTopBar({ onOpenSearch, profile, onToggleDrawer, githubUrl 
   return (
     <header className={styles.topBar} role="banner">
       <Link href="/" className={styles.topBrand}>
-        <span
-          style={{
-            width: 22,
-            height: 22,
-            borderRadius: '50%',
-            overflow: 'hidden',
-            flexShrink: 0,
-            border: '1px solid var(--rule-strong)',
-            display: 'inline-flex',
-          }}
-        >
-          {profile.avatar ? (
-            <Image
-              src={publicAssetUrl(profile.avatar)}
-              alt={profile.name}
-              width={22}
-              height={22}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
-          ) : (
-            <span style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 600, color: 'var(--ink-quiet)' }}>{profile.name.charAt(0)}</span>
-          )}
-        </span>
-        
-
-
+        <ProfileAvatar name={profile.name} avatar={profile.avatar} />
         <span>{profile.name}</span>
       </Link>
       <div className={styles.topActions}>

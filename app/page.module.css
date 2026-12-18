@@ -12,7 +12,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
-  min-height: min(41rem, calc(100vh - 5rem));
+  min-height: min(36rem, calc(100vh - 5rem));
   padding: clamp(1rem, 3vw, 2.5rem) 0 clamp(3rem, 7vw, 6.5rem);
 }
 
@@ -162,7 +162,6 @@
 .textLink:focus-visible,
 .socialLinks a:focus-visible,
 .anchorNav a:focus-visible,
-.skillCard:focus-visible,
 .skillPills a:focus-visible {
   outline: 2px solid #60a5fa;
   outline-offset: 3px;
@@ -286,7 +285,7 @@
   max-width: 100%;
   gap: 0.2rem;
   overflow-x: auto;
-  margin: 0 auto clamp(4rem, 8vw, 7rem);
+  margin: 0 auto clamp(3rem, 6vw, 5rem);
   padding: 0.4rem;
   border: 1px solid rgba(193, 184, 223, 0.14);
   border-radius: 999px;
@@ -317,7 +316,7 @@
 
 .section {
   scroll-margin-top: 5.5rem;
-  margin-top: clamp(4.5rem, 9vw, 8rem);
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .sectionHeading {
@@ -469,34 +468,234 @@
   transform: scale(1.035);
 }
 
-.projectPlaceholder {
+.projectArtwork {
+  position: relative;
   display: grid;
-  justify-items: center;
-  gap: 0.35rem;
-  padding: 1.5rem;
-  color: #c9c1e0;
-  text-align: center;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(86, 190, 218, 0.2), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, rgba(139, 92, 246, 0.2), transparent 42%),
+    #11121d;
+}
+
+.projectArtwork[data-category='Computer Vision'] {
+  background:
+    radial-gradient(ellipse at 72% 25%, rgba(25, 197, 176, 0.22), transparent 36%),
+    radial-gradient(ellipse at 20% 85%, rgba(46, 114, 191, 0.22), transparent 42%),
+    #101b25;
+}
+
+.projectArtwork[data-category='Backend Development'] {
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(99, 102, 241, 0.23), transparent 38%),
+    radial-gradient(ellipse at 22% 90%, rgba(34, 197, 94, 0.14), transparent 40%),
+    #12121f;
+}
+
+.projectArtwork[data-category='Python & Algorithms'] {
+  background:
+    radial-gradient(ellipse at 72% 22%, rgba(245, 158, 11, 0.19), transparent 38%),
+    radial-gradient(ellipse at 18% 85%, rgba(139, 92, 246, 0.2), transparent 42%),
+    #181522;
+}
+
+.artworkWindow {
+  position: relative;
+  display: flex;
+  width: min(82%, 27rem);
+  min-height: 10rem;
+  flex-direction: column;
+  padding: 0.9rem 1rem 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(201, 202, 228, 0.2);
+  border-radius: 0.9rem;
+  background: rgba(15, 17, 28, 0.8);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+  transform: rotate(-2deg);
+  backdrop-filter: blur(12px);
+}
+
+.artworkToolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding-bottom: 0.72rem;
+  border-bottom: 1px solid rgba(201, 202, 228, 0.12);
+}
+
+.artworkToolbar > span:nth-child(-n + 3) {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #77738b;
+}
+
+.artworkToolbar > span:first-child {
+  background: #fa7580;
+}
+
+.artworkToolbar > span:nth-child(2) {
+  background: #f3bb62;
+}
+
+.artworkToolbar > span:nth-child(3) {
+  background: #60d3a1;
+}
+
+.artworkToolbar .artworkCaption {
+  margin-left: auto;
+  color: #a7a5b9;
+  font-family: var(--font-data);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.visionArtwork,
+.backendArtwork,
+.algorithmArtwork {
+  position: relative;
+  display: flex;
+  min-height: 7rem;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.visionArtwork {
+  background:
+    linear-gradient(135deg, transparent 47%, rgba(72, 211, 191, 0.12) 48%, transparent 49%),
+    linear-gradient(45deg, transparent 47%, rgba(72, 211, 191, 0.08) 48%, transparent 49%);
+}
+
+.visionObject {
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 1px solid rgba(128, 226, 218, 0.38);
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, rgba(47, 186, 174, 0.55), rgba(38, 101, 142, 0.12));
+  box-shadow: 0 0 38px rgba(47, 186, 174, 0.18);
+  transform: rotate(12deg);
+}
+
+.visionBox {
+  position: absolute;
+  width: 5.4rem;
+  height: 4.7rem;
+  border: 1px solid #61e2cd;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 16px rgba(97, 226, 205, 0.22);
+}
+
+.visionBox i {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.15rem;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: #61e2cd;
+}
+
+.visionBox i:first-child {
+  top: -0.15rem;
+  right: auto;
+  bottom: auto;
+  left: -0.15rem;
+}
+
+.artworkMetric {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.45rem;
+  color: #83e6d3;
+  font-family: var(--font-data);
+  font-size: 0.55rem;
+}
+
+.backendArtwork {
+  flex-direction: column;
+  gap: 0.42rem;
+  align-items: stretch;
+  padding: 0.8rem 1.1rem 0.35rem;
+}
+
+.backendEndpoint,
+.backendResponse {
+  width: fit-content;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid rgba(148, 163, 250, 0.2);
+  border-radius: 0.4rem;
+  background: rgba(99, 102, 241, 0.1);
+  color: #d3d5ff;
+  font-family: var(--font-data);
+  font-size: 0.6rem;
+}
+
+.backendResponse {
+  align-self: flex-end;
+  border-color: rgba(74, 222, 128, 0.2);
+  background: rgba(34, 197, 94, 0.08);
+  color: #91e8b3;
+}
+
+.backendDatabase {
+  position: absolute;
+  right: 1.05rem;
+  bottom: 0.8rem;
+  display: grid;
+  width: 1.8rem;
+  height: 2rem;
+  align-content: space-evenly;
+  padding: 0.22rem;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  border-radius: 50% / 15%;
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.backendDatabase i {
+  height: 1px;
+  background: rgba(196, 181, 253, 0.55);
+}
+
+.algorithmArtwork {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sequence {
+  color: #ded8eb;
+  font-family: var(--font-data);
+  font-size: clamp(0.58rem, 1.2vw, 0.78rem);
+  letter-spacing: 0.15em;
+}
+
+.sequence + .sequence {
+  color: #f3c878;
+}
+
+.algorithmMatch {
+  padding: 0.26rem 0.5rem;
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  border-radius: 999px;
+  color: #c8b7ff;
+  font-family: var(--font-data);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
 }
 
 .projectIndex {
-  color: #a78bfa;
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.75rem;
+  color: rgba(241, 238, 249, 0.65);
   font-family: var(--font-data);
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   letter-spacing: 0.12em;
-}
-
-.projectPlaceholderTitle {
-  max-width: 20rem;
-  color: #eeeafb;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.65rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.projectPlaceholderCategory {
-  color: #9b96ad;
-  font-size: 0.75rem;
 }
 
 .featuredLabel {
@@ -574,6 +773,21 @@
 .projectActions {
   gap: 1.2rem;
   margin-top: 1.2rem;
+}
+
+.allProjectsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+  color: #c4b5fd;
+  font-size: 0.82rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.allProjectsLink:hover {
+  color: #7dd3fc;
 }
 
 .textLink {
@@ -666,66 +880,17 @@
   font-size: 0.82rem;
 }
 
-.skillGroups {
+.toolkit {
   display: grid;
-  gap: 1.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
 }
 
-.skillGroup h3,
-.professionalSkills h3 {
-  margin: 0 0 0.75rem;
+.toolkit h3 {
+  margin: 0 0 0.8rem;
   color: #ded9eb;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.skillGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
-}
-
-.skillCard {
-  display: grid;
-  min-height: 5.1rem;
-  align-content: center;
-  gap: 0.3rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid rgba(187, 176, 222, 0.13);
-  border-radius: 0.8rem;
-  background: rgba(255, 255, 255, 0.025);
-  color: #e3deef;
-  text-decoration: none;
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-}
-
-.skillCard:hover {
-  transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.42);
-  background: rgba(139, 92, 246, 0.07);
-}
-
-.skillCard > span:first-child {
   font-size: 0.85rem;
-  font-weight: 550;
-}
-
-.skillDetail {
-  overflow: hidden;
-  color: #928ea0;
-  font-size: 0.68rem;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-}
-
-.professionalSkills {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(187, 176, 222, 0.12);
-}
-
-.skillPills {
-  margin-top: 0;
+  font-weight: 600;
 }
 
 .skillPills a {
@@ -874,7 +1039,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
   align-items: end;
   gap: 2rem;
-  margin-top: clamp(5rem, 10vw, 9rem);
+  margin-top: clamp(4rem, 7vw, 6rem);
   padding: clamp(1.6rem, 5vw, 3.4rem);
   border: 1px solid rgba(187, 176, 222, 0.17);
   border-radius: 1.5rem;
@@ -926,9 +1091,6 @@
     right: -0.35rem;
   }
 
-  .skillGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 700px) {
@@ -1017,8 +1179,9 @@
     flex: 1 1 auto;
   }
 
-  .skillGrid {
+  .toolkit {
     grid-template-columns: 1fr;
+    gap: 1.3rem;
   }
 
   .projectBody {

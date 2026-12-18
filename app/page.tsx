@@ -5,8 +5,27 @@ import { getGraph } from '@/lib/source';
 import { publicAssetUrl } from '@/lib/asset-url';
 import { staticPage } from '@/lib/seo';
 import { ProfileJsonLd } from '@/components/seo/JsonLd';
-import type { Project, Skill } from '@/types/portfolio';
+import type { Project } from '@/types/portfolio';
 import styles from './page.module.css';
+
+const selectedProjectSlugs = [
+  'visiondetect-ai',
+  'genai-chatbot',
+  'fastapi-postgres',
+  'dna-sequence-similarity',
+];
+
+const selectedSkillSlugs = [
+  'python',
+  'computer-vision',
+  'yolo11',
+  'generative-ai',
+  'large-language-models',
+  'langchain',
+  'fastapi',
+  'postgresql',
+  'docker',
+];
 
 export const metadata: Metadata = staticPage({
   title: 'Arsalan Abro — AI & Software Developer',
@@ -58,10 +77,38 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             className={styles.projectImage}
           />
         ) : (
-          <div className={styles.projectPlaceholder}>
+          <div
+            className={styles.projectArtwork}
+            data-category={project.category}
+            role="img"
+            aria-label={`Illustrative cover artwork for ${project.name}`}
+          >
+            <div className={styles.artworkWindow}>
+              <div className={styles.artworkToolbar}>
+                <span /><span /><span />
+                <span className={styles.artworkCaption}>{project.category}</span>
+              </div>
+              {project.category === 'Computer Vision' ? (
+                <div className={styles.visionArtwork}>
+                  <span className={styles.visionObject} />
+                  <span className={styles.visionBox}><i /><i /></span>
+                  <span className={styles.artworkMetric}>object detected</span>
+                </div>
+              ) : project.category === 'Backend Development' ? (
+                <div className={styles.backendArtwork}>
+                  <span className={styles.backendEndpoint}>GET&nbsp; /api/health</span>
+                  <span className={styles.backendResponse}>200&nbsp; OK</span>
+                  <span className={styles.backendDatabase}><i /><i /><i /></span>
+                </div>
+              ) : (
+                <div className={styles.algorithmArtwork}>
+                  <span className={styles.sequence}>A C G T A C G</span>
+                  <span className={styles.sequence}>A C G&nbsp; · &nbsp;A C G</span>
+                  <span className={styles.algorithmMatch}>LCS match</span>
+                </div>
+              )}
+            </div>
             <span className={styles.projectIndex}>{String(index + 1).padStart(2, '0')}</span>
-            <span className={styles.projectPlaceholderTitle}>{project.name}</span>
-            <span className={styles.projectPlaceholderCategory}>{project.category}</span>
           </div>
         )}
         {project.featured ? <span className={styles.featuredLabel}>Selected work</span> : null}
@@ -69,8 +116,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       <div className={styles.projectBody}>
         <div className={styles.projectMeta}>
-          <span>Independent project</span>
-          {project.category ? <span>{project.category}</span> : null}
+          {project.category ? <span>{project.category}</span> : <span>Project</span>}
         </div>
         <h3>{project.name}</h3>
         <p className={styles.projectSummary}>{project.summary}</p>
@@ -103,15 +149,15 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 export default async function HomePage() {
   const { bundle } = await getGraph();
-  const { profile, projects, experience, education, skills, certifications, awards, languages } = bundle.data;
-  const orderedProjects = [...projects].sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
-  const technicalSkills = skills.filter((skill) => skill.category !== 'Professional Skills');
-  const professionalSkills = skills.filter((skill) => skill.category === 'Professional Skills');
-  const groupedSkills = technicalSkills.reduce<Record<string, Skill[]>>((groups, skill) => {
-    const category = skill.category || 'Additional';
-    (groups[category] ??= []).push(skill);
-    return groups;
-  }, {});
+  const { profile, projects, experience, education, skills } = bundle.data;
+  const selectedProjects = selectedProjectSlugs.flatMap((slug) => {
+    const project = projects.find((item) => item.slug === slug);
+    return project ? [project] : [];
+  });
+  const selectedSkills = selectedSkillSlugs.flatMap((slug) => {
+    const skill = skills.find((item) => item.slug === slug);
+    return skill ? [skill] : [];
+  });
   const githubUrl = profile.links.find((link) => link.url.startsWith('https://github.com/'))?.url;
   const linkedinUrl = profile.links.find((link) => link.url.startsWith('https://www.linkedin.com/'))?.url;
 
@@ -125,7 +171,7 @@ export default async function HomePage() {
           <h1 id="hero-title">{profile.name}<span>.</span></h1>
           <p className={styles.heroLead}>{profile.positioning}</p>
           <p className={styles.heroNote}>
-            Independent software projects, practical engineering, and a commitment to continuous learning.
+            Building focused AI and software tools, one project at a time.
           </p>
           <div className={styles.heroActions}>
             <a className={styles.primaryButton} href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
@@ -175,7 +221,7 @@ export default async function HomePage() {
           <div className={styles.aboutAside}>
             <span className={styles.eyebrow}>Areas I explore</span>
             <div className={styles.focusTags}>
-              {profile.briefing.domains.map((domain) => <span key={domain}>{domain}</span>)}
+              {profile.briefing.domains.slice(0, 4).map((domain) => <span key={domain}>{domain}</span>)}
             </div>
           </div>
         </div>
@@ -186,11 +232,14 @@ export default async function HomePage() {
           number="02"
           eyebrow="Selected work"
           title="Projects with a purpose."
-          description="Individual projects across AI, computer vision, backend engineering, and software development."
+          description="A focused selection across AI, computer vision, APIs, and algorithms."
         />
         <div className={styles.projectGrid}>
-          {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
+          {selectedProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
         </div>
+        <Link className={styles.allProjectsLink} href="/projects">
+          Browse all projects <span aria-hidden="true">↗</span>
+        </Link>
       </section>
 
       <section className={styles.section} id="experience">
@@ -219,31 +268,26 @@ export default async function HomePage() {
       <section className={styles.section} id="skills">
         <SectionHeading
           number="04"
-          eyebrow="Skills"
+          eyebrow="Technical toolkit"
           title="Tools I use. Skills I practise."
-          description="Skill groups are linked to project work and are presented without unsupported proficiency ratings."
+          description="A focused selection grounded in documented project work."
         />
-        <div className={styles.skillGroups}>
-          {Object.entries(groupedSkills).map(([category, items]) => (
-            <div className={styles.skillGroup} key={category}>
-              <h3>{category}</h3>
-              <div className={styles.skillGrid}>
-                {items.map((skill) => (
-                  <Link className={styles.skillCard} href={`/skills/${skill.slug}`} key={skill.id}>
-                    <span>{skill.name}</span>
-                    <span className={styles.skillDetail}>{skill.summary || 'Explore related projects and context.'}</span>
-                  </Link>
-                ))}
-              </div>
+        <div className={styles.toolkit}>
+          <div>
+            <h3>Tools &amp; technologies</h3>
+            <div className={styles.skillPills}>
+              {selectedSkills.filter((skill) => ['python', 'yolo11', 'langchain', 'fastapi', 'postgresql', 'docker'].includes(skill.slug)).map((skill) => (
+                <Link href={`/skills/${skill.slug}`} key={skill.id}>{skill.name}</Link>
+              ))}
             </div>
-          ))}
-        </div>
-        <div className={styles.professionalSkills}>
-          <h3>Professional skills</h3>
-          <div className={styles.skillPills}>
-            {professionalSkills.map((skill) => (
-              <Link href={`/skills/${skill.slug}`} key={skill.id}>{skill.name}</Link>
-            ))}
+          </div>
+          <div>
+            <h3>Focus areas</h3>
+            <div className={styles.skillPills}>
+              {selectedSkills.filter((skill) => ['computer-vision', 'generative-ai', 'large-language-models'].includes(skill.slug)).map((skill) => (
+                <Link href={`/skills/${skill.slug}`} key={skill.id}>{skill.name}</Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -264,116 +308,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className={styles.section} id="credentials">
-        <SectionHeading
-          number="06"
-          eyebrow="Certifications & achievements"
-          title="Recognition and continued learning."
-          description="Credential artwork is kept as issued. Recognition is described according to the certificate text."
-        />
-        <div className={styles.credentialGrid}>
-          {certifications.map((item) => {
-            const image = item.media.find((media) => media.type === 'image');
-            return (
-              <article className={styles.credentialCard} key={item.id}>
-                {image ? (
-                  <div className={styles.credentialVisual}>
-                    <Image
-                      src={publicAssetUrl(image.url)}
-                      alt={image.alt || item.name}
-                      fill
-                      sizes="(max-width: 760px) 100vw, 420px"
-                      unoptimized
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.credentialBody}>
-                  <span className={styles.eyebrow}>{item.issuer}</span>
-                  <h3>{item.name}</h3>
-                  {item.summary ? <p>{item.summary}</p> : null}
-                  {item.verificationUrl ? (
-                    <a className={styles.textLink} href={item.verificationUrl} target="_blank" rel="noreferrer">
-                      Verify credential <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : null}
-                </div>
-              </article>
-            );
-          })}
-          {awards.map((item) => {
-            const image = item.media.find((media) => media.type === 'image');
-            return (
-              <article className={styles.credentialCard} key={item.id}>
-                {image ? (
-                  <div className={styles.credentialVisual}>
-                    <Image
-                      src={publicAssetUrl(image.url)}
-                      alt={image.alt || item.name}
-                      fill
-                      sizes="(max-width: 760px) 100vw, 420px"
-                      unoptimized
-                    />
-                  </div>
-                ) : null}
-                <div className={styles.credentialBody}>
-                  <span className={styles.eyebrow}>{item.organisation || 'Recognition'}</span>
-                  <h3>{item.name}</h3>
-                  {item.summary ? <p>{item.summary}</p> : null}
-                  {item.context ? <p>{item.context}</p> : null}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className={styles.section} id="problem-solving">
-        <SectionHeading number="07" eyebrow="LeetCode & problem solving" title="Practice, one problem at a time." />
-        <div className={styles.problemSolvingPanel}>
-          <div>
-            <span className={styles.eyebrow}>Verified repository language</span>
-            <h3>C++</h3>
-            <p>My public repository collects LeetCode solutions and practice with data structures and algorithms.</p>
-          </div>
-          <a className={styles.primaryButton} href="https://github.com/Arsalan5629/LeetCode" target="_blank" rel="noreferrer">
-            View LeetCode solutions <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section className={styles.section} id="languages">
-        <SectionHeading number="08" eyebrow="Languages" title="Language details." />
-        {languages.length ? (
-          <div className={styles.skillPills}>
-            {languages.map((language) => (
-              <span className={styles.languagePill} key={language.id}>
-                {language.name}{language.proficiency ? ` · ${language.proficiency}` : ''}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <p className={styles.emptyState}>
-            Language names and proficiency levels will be added after I confirm the details I want to publish.
-          </p>
-        )}
-      </section>
-
-      <section className={`${styles.section} ${styles.resumeSection}`} id="resume">
-        <SectionHeading
-          number="09"
-          eyebrow="Resume"
-          title="A concise version of my experience."
-          description="A downloadable resume will be added here when a current PDF is ready."
-        />
-        <button className={styles.secondaryButton} type="button" disabled aria-describedby="resume-note">
-          Resume coming soon
-        </button>
-        <p className={styles.resumeNote} id="resume-note">No resume file is published yet.</p>
-      </section>
-
       <section className={styles.contactSection} id="contact">
         <div>
-          <p className={styles.eyebrow}>10 / Contact</p>
+          <p className={styles.eyebrow}>05 / Contact</p>
           <h2>Let&apos;s build something useful.</h2>
           <p>For project conversations and professional enquiries, reach me through email or connect on LinkedIn.</p>
         </div>

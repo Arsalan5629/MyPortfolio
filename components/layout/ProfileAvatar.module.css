@@ -1,0 +1,23 @@
+.avatar {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink-quiet);
+  font-family: var(--font-data);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.active {
+  border-color: var(--signal);
+}
+
+.image {
+  object-fit: cover;
+}

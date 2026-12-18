@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { MetaphorMark } from '@/components/metaphors/MetaphorMark';
-import { publicAssetUrl } from '@/lib/asset-url';
+import { ProfileAvatar } from '@/components/layout/ProfileAvatar';
 import type { MetaphorMark as MarkName } from '@/lib/categories';
 import { useRipple } from '@/hooks/useRipple';
 import styles from '../MobileNav.module.css';
@@ -52,16 +51,13 @@ export function MobileBottomBar({ destinations, drawerOpen, onToggleDrawer, prof
               <span key={r.id} className={styles.tabRipple} style={{ left: r.x, top: r.y }} />
             ))}
             <span className={styles.tabIcon}>
-              {tab.href === '/' && profile?.avatar ? (
-                <span className={styles.tabAvatar}>
-                  <Image
-                    src={publicAssetUrl(profile.avatar)}
-                    alt=""
-                    width={18}
-                    height={18}
-                    className={styles.tabAvatarImg}
-                  />
-                </span>
+              {tab.href === '/' && profile?.name ? (
+                <ProfileAvatar
+                  name={profile.name}
+                  avatar={profile.avatar}
+                  size={18}
+                  className={styles.tabAvatar}
+                />
               ) : (
                 <MetaphorMark name={tab.mark} size={18} />
               )}
